@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="referrer" content="no-referrer">
+    
+    <title>EcoServe | A Journey of Life & Compassion</title>
+    <meta name="description" content="EcoServe - An ecosystem of green nursery, daily needs premium shop, expert services, and NGO. Roots in nature, heart in service.">
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Noto+Serif+Bengali:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+        body { color: white; background-color: #030604; overflow-x: hidden; }
+
+        /* Top Navigation Bar */
+        .top-nav { position: fixed; top: 0; left: 0; width: 100%; background: rgba(2, 10, 5, 0.6); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255, 255, 255, 0.05); z-index: 1000; display: flex; justify-content: center; align-items: center; padding: 12px 15px; gap: 10px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+        .top-nav::-webkit-scrollbar { display: none; }
+        .nav-item { text-decoration: none; color: #e8f0eb; font-size: clamp(12px, 1.4vw, 15px); font-weight: 500; display: flex; align-items: center; gap: 5px; padding: 8px 15px; border-radius: 30px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); transition: all 0.3s ease; flex-shrink: 0; }
+        .nav-item:hover { background: rgba(255, 207, 117, 0.15); border: 1px solid #ffcf75; color: #ffcf75; box-shadow: 0 0 15px rgba(255, 207, 117, 0.3); }
+
+        /* =========================================================================
+           [১] MAIN BACKGROUND IMAGE: Nicher line-e url er bhitore chobir link boseben
+           ========================================================================= */
+        .fixed-bg { 
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2; 
+            background: linear-gradient(rgba(2, 8, 4, 0.4), rgba(0, 15, 5, 0.8)), url("https://images.unsplash.com/photo-1425913397330-cf8af2ff40a1?q=60&w=1200"); /* <-- ETHANE MAIN BACKGROUND LINK BOSABEN */
+            background-size: cover; background-position: center; animation: breatheBg 20s infinite alternate linear; background-color: #030604; 
+        }
+        @keyframes breatheBg { 0% { transform: scale(1); } 100% { transform: scale(1.05); } }
+        
+        /* Sun, Fog and Realistic Effects */
+        .sun { position: absolute; top: 10%; left: 50%; transform: translateX(-50%); width: 50vw; height: 50vw; border-radius: 50%; background: radial-gradient(circle, rgba(255, 215, 100, 0.25) 0%, rgba(255,215,100,0) 70%); filter: blur(40px); animation: sunGlow 6s infinite alternate; }
+        @keyframes sunGlow { from { opacity: 0.6; transform: translateX(-50%) scale(0.9); } to { opacity: 1; transform: translateX(-50%) scale(1.1); } }
+        .fog { position: absolute; bottom: 0; width: 200%; height: 40vh; background: linear-gradient(to top, rgba(200, 255, 220, 0.15), transparent); animation: fogMove 30s linear infinite; pointer-events: none; }
+        @keyframes fogMove { from { transform: translateX(0); } to { transform: translateX(-20%); } }
+        .particles { position: absolute; width: 100%; height: 100%; overflow: hidden; z-index: -1; pointer-events: none; }
+        .dot { position: absolute; background: #fff; border-radius: 50%; box-shadow: 0 0 8px #ffcf75, 0 0 15px #fff; animation: floatUp linear infinite; opacity: 0; }
+        @keyframes floatUp { 0% { transform: translateY(100vh) scale(0); opacity: 0; } 20% { opacity: 0.8; } 80% { opacity: 0.8; } 100% { transform: translateY(-20vh) scale(1.5); opacity: 0; } }
+        .leaf { position: absolute; font-size: clamp(16px, 3vw, 28px); opacity: 0.7; animation: fall linear infinite; pointer-events: none; filter: blur(0.5px); text-shadow: 0 5px 10px rgba(0,0,0,0.5); }
+        @keyframes fall { 0% { transform: translateY(-100px) rotate(0deg) translateX(0); } 100% { transform: translateY(110vh) rotate(360deg) translateX(50px); } }
+
+        h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+        .bengali { font-family: 'Noto Serif Bengali', serif; color: #d8e3dc; line-height: 1.7; }
+        .highlight-gold { color: #ffcf75; text-shadow: 0 0 15px rgba(255, 207, 117, 0.4); }
+
+        /* Hero Layout */
+        .hero { min-height: 100dvh; display: flex; justify-content: center; align-items: center; padding: 80px 15px 40px 15px; }
+        .hero-content { background: rgba(10, 20, 12, 0.45); backdrop-filter: blur(12px); padding: clamp(20px, 4vh, 40px); border-radius: 25px; width: 100%; max-width: 800px; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5); text-align: center; }
+        .hero-tag { font-size: clamp(10px, 2vw, 14px); color: #d7ffbf; letter-spacing: 3px; margin-bottom: clamp(10px, 2vh, 15px); font-weight: 500; }
+        .hero h1 { font-size: clamp(32px, 6vw, 55px); font-weight: 700; margin-bottom: clamp(15px, 3vh, 25px); line-height: 1.2; text-shadow: 0 4px 20px rgba(0,0,0,0.8); }
+        
+        .sunrise-img-wrapper { width: 100%; max-width: 450px; height: clamp(140px, 25vh, 200px); margin: 0 auto clamp(15px, 3vh, 25px) auto; border-radius: 15px; overflow: hidden; border: 1px solid rgba(255, 207, 117, 0.3); box-shadow: 0 10px 25px rgba(0,0,0,0.4); position: relative; background-color: #0b1a0f; }
+        .sunrise-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 2s ease; }
+        .hero .bengali { font-size: clamp(14px, 2.5vw, 17px); font-style: italic; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
+
+        /* Main Grid Area */
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px 15px 60px 15px; }
+        .plant-journey-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 25px; margin-bottom: 60px; }
+        .plant-card { background: rgba(10, 25, 15, 0.5); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; overflow: hidden; text-align: center; transition: 0.4s ease; display: flex; flex-direction: column; scroll-margin-top: 80px; }
+        .plant-card:hover { transform: translateY(-5px); border-color: rgba(255, 207, 117, 0.4); box-shadow: 0 10px 30px rgba(255, 207, 117, 0.15); }
+        
+        .plant-img { width: 100%; height: 220px; object-fit: cover; border-bottom: 2px solid rgba(255, 207, 117, 0.5); background-color: #0c180f; }
+        .plant-content { padding: 20px 15px; display: flex; flex-direction: column; flex-grow: 1; }
+        .plant-content h3 { font-size: clamp(1.4em, 4vw, 1.8em); margin-bottom: 8px; color: #ffcf75; }
+        .plant-content .eng-quote { font-style: italic; margin-bottom: 12px; font-size: 0.95em; color: #f0f5f1; }
+        .plant-content .bengali { font-size: 14.5px; line-height: 1.6; margin-bottom: 20px; flex-grow: 1; }
+
+        /* Buttons & Footer */
+        .btn-primary { display: inline-block; padding: 10px 25px; font-size: 0.95em; font-weight: 600; color: #030604; background: linear-gradient(90deg, #ffcf75, #ffb74d); border-radius: 50px; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(255, 207, 117, 0.3); margin-top: auto; align-self: center; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255, 207, 117, 0.5); }
+        .btn-outline { display: inline-block; padding: 10px 25px; font-size: 0.95em; font-weight: 600; color: #ffcf75; background: transparent; border: 2px solid #ffcf75; border-radius: 50px; text-decoration: none; transition: all 0.3s ease; }
+        .btn-outline:hover { background: #ffcf75; color: #030604; transform: translateY(-2px); }
+
+        /* Inspiration Grid */
+        .quote-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; margin-bottom: 60px; }
+        .quote-card { background: linear-gradient(135deg, rgba(20, 40, 20, 0.3), rgba(5, 15, 5, 0.6)); backdrop-filter: blur(10px); border-left: 4px solid #ffcf75; border-radius: 10px; padding: 25px 20px; transition: 0.3s; }
+        .quote-card:hover { transform: translateX(5px); background: rgba(20, 40, 20, 0.5); }
+        .quote-icon { font-size: 1.8em; color: rgba(255, 207, 117, 0.4); margin-bottom: 8px; font-family: 'Playfair Display', serif; }
+
+        .join-section { text-align: center; padding: 35px 20px; background: rgba(10,25,15,0.4); border-radius: 20px; border: 1px solid rgba(255,207,117,0.15); margin-bottom: 40px; }
+        .main-footer { background: rgba(2, 8, 4, 0.85); backdrop-filter: blur(20px); border-top: 1px solid rgba(255, 255, 255, 0.1); padding: 40px 15px 20px 15px; margin-top: auto; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; max-width: 1100px; margin: 0 auto; }
+        .footer-col h4 { color: #ffcf75; font-size: 1.2em; margin-bottom: 12px; font-family: 'Playfair Display', serif; }
+        .footer-col p, .footer-col a { color: #b0c4b1; font-size: 0.9em; line-height: 1.7; text-decoration: none; display: block; margin-bottom: 6px; transition: color 0.3s ease;}
+        .footer-col a:hover { color: #ffcf75; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 25px; padding-top: 15px; font-size: 0.8em; color: #888; text-align: center; }
+
+        @media (max-width: 768px) { .top-nav { justify-content: flex-start; } .footer-content { text-align: center; } .plant-journey-grid, .quote-grid { grid-template-columns: 1fr; } .cta-buttons { flex-direction: column; gap: 12px; width: 100%; align-items: center; } .btn-primary, .btn-outline { width: 80%; text-align: center; } }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <a href="#nursery" class="nav-item"><span class="nav-icon">🌿</span> Green Nursery</a>
+        <a href="#shop" class="nav-item"><span class="nav-icon">🛍️</span> Daily Needs</a>
+        <a href="#services" class="nav-item"><span class="nav-icon">⚙️</span> Services</a>
+        <a href="#ngo" class="nav-item"><span class="nav-icon">🤲</span> NGO</a>
+    </nav>
+
+    <div class="fixed-bg"></div>
+    <div class="sun"></div>
+    <div class="fog"></div>
+    <div class="particles">
+        <div class="dot" style="left: 10%; width: 4px; height: 4px; animation-duration: 8s;"></div>
+        <div class="dot" style="left: 50%; width: 5px; height: 5px; animation-duration: 9s;"></div>
+        <div class="dot" style="left: 85%; width: 6px; height: 6px; animation-duration: 10s;"></div>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">🌿 GROW • SERVE • SUSTAIN 🌿</div>
+            <h1>EcoServe<br><span style="font-size: 0.65em; font-weight: 400; font-style: italic;">A Journey of Life & Compassion</span></h1>
+            <div class="sunrise-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1425913397330-cf8af2ff40a1?auto=format&fit=crop&w=600&q=50" alt="Golden Sunrise">
+            </div>
+            <p class="bengali">
+                "ভোরের প্রথম সোনালী আলো যেমন পৃথিবীকে নতুন প্রাণ দেয়, আমাদের প্রতিটি উদ্যোগ তেমনি মানুষের মুখে হাসি ফোটায়। আমাদের লক্ষ্য শুধু ব্যবসা নয়, মানবতার সেবা এবং প্রকৃতির নিঃস্বার্থ যত্ন নেওয়া।"
+            </p>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="plant-journey-grid">
+            
+            <div id="nursery" class="plant-card">
+                <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=600&q=80" alt="Seeds and Plants" class="plant-img">
+                <div class="plant-content">
+                    <h3 class="serif">Green Nursery</h3>
+                    <p class="eng-quote">"Planting a seed is believing in tomorrow."</p>
+                    <p class="bengali">এখানে পাবেন বিভিন্ন ধরনের উন্নত মানের বীজ (Seeds), দেশি-বিদেশি চারাগাছ, ইন্ডোর প্ল্যান্টস এবং বাগান করার সমস্ত সরঞ্জাম। আপনার ছোট্ট ব্যালকনি হোক বা বাড়ির উঠোন—সবুজ দিয়ে সাজিয়ে তোলার জন্য আমরা আছি আপনার পাশে।</p>
+                    <a href="nursary_link" class="btn-primary">Explore Nursery</a>
+                </div>
+            </div>
+
+            <div id="shop" class="plant-card">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80" alt="Grocery Store" class="plant-img">
+                <div class="plant-content">
+                    <h3 class="serif">Daily Needs Shop</h3>
+                    <p class="eng-quote">"A premium online marketplace for your everyday essentials."</p>
+                    <p class="bengali">এটি একটি নির্ভরযোগ্য অনলাইন মার্কেটপ্লেস, যেখানে আপনি পাবেন আপনার দৈনন্দিন জীবনের সব প্রয়োজনীয় জিনিসপত্র (Daily Needs)। স্বনামধন্য বিভিন্ন ব্র্যান্ডের সেরা প্রোডাক্টগুলো আমরা আপনাদের দোরগোড়ায় পৌঁছে দিতে এক ছাতার নিচে নিয়ে এসেছি।</p>
+                    <a href="shop_link" class="btn-primary">Shop Now</a>
+                </div>
+            </div>
+
+            <div id="services" class="plant-card">
+                <img src="https://images.unsplash.com/photo-1585320806297-9792b3e4ca18?auto=format&fit=crop&w=600&q=80" alt="Gardening Services" class="plant-img">
+                <div class="plant-content">
+                    <h3 class="serif">Expert Services</h3>
+                    <p class="eng-quote">"Professional care for your green spaces."</p>
+                    <p class="bengali">শুধুমাত্র গাছ দেওয়াই নয়, গাছের সঠিক যত্ন নেওয়া, রুফটপ গার্ডেন তৈরি (Rooftop Gardening), ল্যান্ডস্কেপিং এবং মেইনটেন্যান্স-এর জন্য আমাদের অভিজ্ঞ টিম প্রস্তুত। আপনার স্বপ্নের বাগানকে সুন্দরভাবে গুছিয়ে দেওয়াই আমাদের কাজ।</p>
+                    <a href="other_service_link" class="btn-primary">View Services</a>
+                </div>
+            </div>
+
+            <div id="ngo" class="plant-card">
+                <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=600&q=80" alt="NGO Helping Hands" class="plant-img">
+                <div class="plant-content">
+                    <h3 class="serif">Hands of Hope (NGO)</h3>
+                    <p class="eng-quote">"Serving humanity, one kind act at a time."</p>
+                    <p class="bengali">সাহায্য মানেই শুধু অর্থ দেওয়া নয়। ক্ষুধার্তের মুখে খাবার তুলে দেওয়া, অসহায়কে পরিধেয় বস্ত্র দেওয়া, পরিবেশ বাঁচাতে গাছ লাগানো কিংবা কঠিন সময়ে কারো পাশে ঢাল হয়ে দাঁড়ানো—আমাদের এনজিও সেই দায়িত্বটাই পালন করে।</p>
+                    <a href="ngo_link" class="btn-primary">Support Our Cause</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="text-align: center; margin-bottom: 30px;">
+            <h2 class="serif highlight-gold" style="font-size: 2.2em; margin-bottom: 5px;">✨ Words of Inspiration</h2>
+        </div>
+        <div class="quote-grid">
+            <div class="quote-card">
+                <div class="quote-icon">❝</div>
+                <p style="font-style: italic; margin-bottom: 12px;">"Kindness is not bound by wealth. A shared meal, a given cloth, a planted sapling, or just a supporting shoulder in times of need are the truest forms of humanity."</p>
+                <p class="bengali" style="font-size: 14px; color: #b0c4b1;">"সাহায্য মানেই শুধু অর্থ দেওয়া নয়। এক মুঠো খাবার, একটু পরনের কাপড়, একটি লাগানো গাছ কিংবা কঠিন সময়ে কারো পাশে দাঁড়ানো—এগুলোই হলো মানবতার শ্রেষ্ঠ রূপ।"</p>
+            </div>
+            <div class="quote-card">
+                <div class="quote-icon">❝</div>
+                <p style="font-style: italic; margin-bottom: 12px;">"A seed grows with no sound, but a tree falls with huge noise. Destruction has noise, but creation is quiet. Grow silently."</p>
+                <p class="bengali" style="font-size: 14px; color: #b0c4b1;">"একটি বীজ নীরবে বেড়ে ওঠে, কিন্তু বিশাল গাছ পড়ার শব্দ অনেক। ধ্বংসের শব্দ আছে, কিন্তু সৃষ্টি হয় নীরবে। এভাবেই নীরবে নিজেকে গড়ে তুলুন।"</p>
+            </div>
+            <div class="quote-card">
+                <div class="quote-icon">❝</div>
+                <p style="font-style: italic; margin-bottom: 12px;">"A tree does not eat its own fruits, and rivers do not drink their own water. Nature lives for others. True joy is found when we plant trees under whose shade we never expect to sit."</p>
+                <p class="bengali" style="font-size: 14px; color: #b0c4b1;">"গাছ কখনো নিজের ফল নিজে খায় না, নদী নিজের জল পান করে না—প্রকৃতি বাঁচে অন্যের জন্য। প্রকৃত শান্তি তো তাতেই, যখন আমরা এমন গাছ লাগাই, যার ছায়ায় নিজেরা বসার প্রত্যাশা রাখি না।"</p>
+            </div>
+            <div class="quote-card">
+                <div class="quote-icon">❝</div>
+                <p style="font-style: italic; margin-bottom: 12px;">"We are like branches of the same tree. Helping another soul does not diminish our own strength; it makes the entire tree stand stronger against the storm."</p>
+                <p class="bengali" style="font-size: 14px; color: #b0c4b1;">"আমরা একই গাছের বিভিন্ন ডালের মতো। অন্যকে সাহায্য করলে আমাদের শক্তি কমে যায় না, বরং তা পুরো গাছটিকে ঝড়ের সামনে আরও মজবুত করে তোলে।"</p>
+            </div>
+        </div>
+
+        <div class="join-section">
+            <h2 class="serif highlight-gold">Let's Grow Together</h2>
+            <p style="color: #b0c4b1; margin-bottom: 25px; font-size: 1.05em;">Join our journey to build a greener, stronger, and more compassionate tomorrow.</p>
+            <div class="cta-buttons" style="display: flex; justify-content: center; gap: 15px;">
+                <a href="join_us_link" class="btn-primary">Join Us Now</a>
+                <a href="contact_us_link" class="btn-outline">Contact Us</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>EcoServe</h4>
+                <p>An ecosystem of green nursery, premium online marketplace, expert services, and social welfare.</p>
+                <p class="bengali" style="font-size: 13.5px; margin-top: 8px;">"শিকড় প্রকৃতিতে, হৃদয় সেবায়।"</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="#nursery">Green Nursery</a>
+                <a href="#shop">Daily Needs Shop</a>
+                <a href="#services">Other Services</a>
+                <a href="#ngo">NGO (Hands of Hope)</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Details</h4>
+                <p>📍 Durgapur, West Bengal, India</p>
+                <p>📞 +91 XXXXX XXXXX</p>
+                <p>✉️ info@ecoserve.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EcoServe. All Rights Reserved. Roots in Nature, Heart in Service.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
